@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinodh Kasipuri portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a Tableau and BI developer. Opens on an illustrated city skyline at dusk where each building is a property and each lit window is leased space; selecting a building filters a sample global summary, location performance and rent roll. Peach sky, deep teal buildings, warm windows.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0f3a40;--deep:#0a2a2f;--sky:#ffb199;--lit:#ffe7a8;--hot:#d63f22;--ink:#0d2b30;--mute:#4b666b;--line:#cbd9da;--pale:#e6eeee;--act:#1b7a84}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(40px,6vw,68px);max-width:18ch}h3{font-size:28px;line-height:1.05}p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.dark{background:var(--teal);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:linear-gradient(#ff9f86,#ffc3a4 55%,#ffe0bd);padding-top:14px;overflow:hidden}
+.hero .in{padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw)}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;font-weight:600}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 56px;align-items:end;padding-top:clamp(14px,2.5vw,30px)}
+h1{font-size:clamp(60px,10vw,132px);line-height:.84}.intro p{font-size:19px}
+.city{overflow-x:auto;margin-top:clamp(10px,2vw,20px);scrollbar-width:none}.city svg{display:block;width:100%;min-width:900px;max-width:1500px;margin:auto}
+.b{cursor:pointer;transition:opacity .25s}.b:focus{outline:none}.b:focus-visible .hit,.b:hover .hit{stroke:#fff;stroke-width:3}.dim .b:not(.on){opacity:.42}
+.w{animation:on .5s backwards}@keyframes on{from{fill:#2b5a60}}
+.lab{font:600 16px "Instrument Sans",sans-serif;fill:#fff;text-anchor:middle}.lab.p{font:800 25px "Big Shoulders Display",sans-serif}
+.ground{background:var(--deep);color:#fff;padding:6px max(5vw,16px) 34px}
+.read{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:18px 30px;align-items:start}.read .big{font-size:clamp(32px,4vw,50px)}.read span{font-size:15px;color:#c3d6d8;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:#dce8e9;margin:0 0 22px}.key i{display:inline-block;width:11px;height:14px;margin-right:8px;vertical-align:-2px}
+.reset{background:none;border:1px solid #7fa3a7;border-radius:6px;min-height:44px;padding:0 16px;margin-top:10px;font-weight:600}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.read>div:first-child{grid-column:1/-1}}
+</style>
+<header class="hero"><div class="in">
+<nav aria-label="Sections"><a href="#reports">Reports</a><a href="#calcs">Calculations</a><a href="#work">Client work</a><a href="#contact">Contact</a></nav>
+<div class="intro"><h1>Vinodh Kumar Kasipuri</h1><p>Tableau and BI developer in Bengaluru. I build management reports that let people go from a number to the records behind it. Here is one drawn as a city. Pick a building.</p></div></div>
+<div class="city" id="city"></div></header>
+<div class="ground"><div class="in"><div class="key"><span><i style="background:#ffe7a8"></i>1,000 sq ft leased</span><span><i style="background:#ff7350"></i>Lease ends in 2027</span><span><i style="background:#2b5a60"></i>Vacant</span><span>Sample data, not a client portfolio</span></div>
+<div class="read" id="read" aria-live="polite"></div></div></div>
+<main>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:2px solid var(--ink);margin:34px 0 28px}.tabs button{background:none;border:0;padding:10px 0;min-height:48px;font-weight:600;font-size:18px;color:var(--mute);border-bottom:5px solid transparent}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot)}
+.find{font-size:clamp(21px,2.6vw,28px);line-height:1.3;font-weight:600;max-width:34ch;margin-bottom:28px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 60px}.two h3{margin-bottom:6px}.sub{color:var(--mute);font-size:15px;margin-bottom:16px}
+#line{width:100%;height:300px;display:block;overflow:visible}#line text{font:14px "Instrument Sans",sans-serif;fill:var(--mute)}
+.roll{display:flex;gap:clamp(8px,1.6vw,20px);align-items:end;height:300px}.roll>div{flex:1;text-align:center;font-size:15px}.roll b{display:block;margin-bottom:6px;font-size:17px}.tiles{display:flex;flex-wrap:wrap-reverse;gap:2px;width:68px;margin:0 auto 8px;max-width:100%}.tiles i{width:calc((100% - 10px)/6);height:9px;background:var(--act)}.tiles.h i{background:var(--hot)}
+.lp{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:center;border-top:1px solid var(--line);min-height:50px}.lp.hd{border:0;color:var(--mute);font-size:15px;min-height:34px}.lp b{font-weight:600}
+.occ{display:flex;align-items:center;gap:10px}.occ div{flex:1;background:var(--pale);height:16px}.occ i{display:block;height:100%;background:var(--act)}.occ span{width:42px}
+.dv{position:relative;height:16px}.dv::before{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;border-left:1px solid var(--mute)}.dv i{position:absolute;height:100%}.dv span{position:absolute;top:-5px;white-space:nowrap}
+.fl{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;align-items:center}.fl input[type=search]{font:inherit;min-height:46px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;width:min(100%,300px);background:#fff;color:inherit}.fl label{display:flex;gap:10px;align-items:center;min-height:44px}.fl input[type=checkbox]{width:20px;height:20px;accent-color:var(--hot)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);white-space:nowrap}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th button{background:none;border:0;font-weight:600;padding:8px 0;min-height:44px}th[aria-sort] button{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:6px}tr.h td:nth-child(6){color:var(--hot);font-weight:600}tfoot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
+#tip{position:fixed;z-index:9;background:var(--deep);color:#fff;font-size:15px;padding:7px 11px;border-radius:5px;pointer-events:none;max-width:250px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.lp{grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:0 14px;font-size:15px}.tiles{width:46px}.tiles i{height:6px}}
+</style>
+<section class="band" id="reports"><div class="in"><h2>Three reports, one set of leases</h2>
+<p style="margin-top:18px">The views a property team opens most, sharing the same data and definitions so their totals always agree. This is a web concept on sample data that shows how I design a report. It is not a Tableau workbook.</p>
+<div class="tabs" role="tablist" id="tabs"></div><p class="find" id="find"></p><div id="view" role="tabpanel"></div></div></section>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 56px;padding:32px 0;border-top:1px solid #4d757a}.calc:first-of-type{margin-top:36px}.calc p{color:#cfdedf;margin-top:10px}
+pre{margin:0;background:var(--deep);padding:20px;border-radius:6px;overflow-x:auto;font:15px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#f3f8f8}pre em{font-style:normal;color:#ffc9a8}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="calcs"><div class="in"><h2>The definitions matter more than the chart</h2>
+<p style="margin-top:18px;color:#cfdedf">Before building, I agree the rule for each measure with the people who use it. These are the Tableau calculated fields I would use for the reports above.</p>
+<div class="calc"><div><h3>Occupancy</h3><p>A building has many leases but one floor area. The level of detail expression counts that area once.</p></div><pre>SUM([Leased Sq Ft])
+/ SUM(<em>{ FIXED [Location] : MAX([Location Sq Ft]) }</em>)</pre></div>
+<div class="calc"><div><h3>Weighted average lease term</h3><p>Years left on each lease, weighted by leased area, so a large tenant counts for more than a small one.</p></div><pre><em>// Years Left</em>
+MAX(0, DATEDIFF('month', [As Of Date], [Lease End]) / 12)
+
+<em>// WALT</em>
+SUM([Leased Sq Ft] * [Years Left]) / SUM([Leased Sq Ft])</pre></div>
+<div class="calc"><div><h3>Budget variance</h3><p>Divide the totals, never average the percentages. Otherwise a small site moves the result as much as a large one.</p></div><pre>(SUM([Actual Rent]) - SUM([Budget Rent]))
+/ SUM([Budget Rent])</pre></div></div></section>
+<style>
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 70px;margin-top:40px}.jobs h3{font-size:44px}.jobs .sub{margin:6px 0 18px;font-size:16px}.jobs li{margin-bottom:12px}.jobs ul{padding-left:20px;margin:0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:50px;padding-top:26px;border-top:2px solid var(--ink)}.nums .big{font-size:clamp(50px,7vw,84px);color:var(--hot)}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="work"><div class="in"><h2>Client work</h2><p style="margin-top:18px">Analytics Specialist at AppMajix Technologies since August 2017. These are written summaries; the client dashboards are not shown here.</p>
+<div class="jobs"><div><h3>MindMajix</h3><p class="sub">Tableau Developer, sales and website analytics</p><ul><li>Joined SQL Server, Amazon Redshift, Google Analytics and Excel data so sales and marketing could compare sales with website traffic.</li><li>Built the path from summary KPI to detail with parameters, dashboard actions and LOD expressions.</li><li>Traced slow views with Performance Recorder and cut load times with aggregated extracts, context filters and fewer marks.</li></ul></div>
+<div><h3>Teksalte</h3><p class="sub">Web Analytics and Reporting Analyst, education technology</p><ul><li>Reported on organic search and visitor behavior from Google Analytics and Search Console.</li><li>Compared sessions, bounce rates and conversions by source to show which channels brought visitors who converted.</li><li>Built Excel dashboards for management and automated the recurring reports.</li></ul></div></div>
+<div class="nums"><div><div class="big">9+</div>years in analytics</div><div><div class="big">20+</div>Tableau dashboards built and maintained</div><div><div class="big">15+</div>KPIs defined and documented</div><div><div class="big">4</div>years in Alteryx Designer</div></div></div></section>
+<style>
+.kit{background:var(--sky)}.kit .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px 70px}.kit h2{font-size:clamp(36px,4.6vw,54px);margin-bottom:22px}.kit dl{margin:0}.kit dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid #b86a55}.kit dt{font-weight:600}.kit dd{margin:0}.kit ul{list-style:none;margin:0;padding:0}.kit li{padding:12px 0;border-top:1px solid #b86a55}.kit li span{display:block}
+@media(max-width:820px){.kit .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.kit dl div{grid-template-columns:minmax(0,1fr)}}
+.foot .mail{font-size:clamp(25px,5.6vw,76px);overflow-wrap:anywhere;margin:20px 0}
+</style>
+<section class="band kit" id="skills"><div class="in"><div><h2>Tools I work in</h2><dl>
+<div><dt>Tableau</dt><dd>Desktop, Server, Cloud, LOD expressions, parameters, sets, dashboard actions, Performance Recorder</dd></div>
+<div><dt>Data preparation</dt><dd>Alteryx Designer, Microsoft Excel</dd></div>
+<div><dt>SQL</dt><dd>SQL Server, Amazon Redshift, PostgreSQL, Oracle, DBeaver</dd></div>
+<div><dt>Web analytics</dt><dd>Google Analytics, Search Console, Looker Studio</dd></div>
+<div><dt>Delivery</dt><dd>Requirements, KPI definition, QA, data reconciliation, Agile, Jira</dd></div></dl></div>
+<div><h2>Credentials</h2><ul><li><b>Salesforce Certified Tableau Data Analyst</b><span>July 2026</span></li><li><b>Salesforce Certified Tableau Desktop Foundations</b><span>May 2026</span></li><li><b>MBA</b><span>Osmania University</span></li><li><b>Bachelor of Business Management</b><span>Gayatri Vidya Parishad College of Engineering</span></li></ul></div></div></section>
+</main>
+<footer class="band dark foot" id="contact"><div class="in"><h3>Have a report that needs untangling?</h3><p class="big mail"><a href="mailto:vinodkumar.kasipuri@gmail.com">vinodkumar.kasipuri@gmail.com</a></p><p>Bengaluru, India. Comfortable working hours that overlap with US Eastern Time.</p></div></footer>
+<div id="tip" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),sum=(a,f)=>a.reduce((t,x,i)=>t+f(x,i),0);
+// Sample data. c: window columns. l: [tenant, thousand sq ft, months left at 31 Dec 2026]. rent: $K a month. bf: budget factor.
+const L=[
+{n:'Boston',c:5,a:55,rent:164,bf:.98,l:[['Harbor Legal',22,31],['Pine Street Bank',17,42],['Tidewater Labs',14,53]]},
+{n:'Atlanta',c:6,a:62,rent:118,bf:.97,l:[['Peachline Media',21,18],['Cobalt Freight',18,46],['Southern Dental',17,55]]},
+{n:'Austin',c:4,a:48,rent:109,bf:1.01,l:[['Mesa Software',16,7],['Lantern Studio',14,29],['Barton Health',15,59]]},
+{n:'New York',c:5,a:80,rent:298,bf:1,l:[['Crown Insurance',30,22],['Hudson Partners',26,43],['Meridian Press',20,58]]},
+{n:'Dallas',c:6,a:71,rent:121,bf:1.08,l:[['Lone Star Supply',24,11],['Trinity Energy',19,20],['Oakline Retail',14,40]]},
+{n:'Seattle',c:5,a:58,rent:147,bf:1.02,l:[['Rainier Cloud',20,10],['Sound Logistics',18,35],['Evergreen Clinic',15,44]]},
+{n:'Denver',c:4,a:44,rent:71,bf:1.09,l:[['Summit Gear',13,5],['Mile High Design',12,16],['Aspen Tax',9,32]]},
+{n:'Phoenix',c:6,a:39,rent:68,bf:.96,l:[['Saguaro Foods',15,23],['Desert Solar',11,26],['Copper Transit',10,54]]}];
+const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),F=[.94,.95,.96,.96,.98,.99,.98,1,1.01,1.02,1.03,1.03],G=[.96,.96,.97,.97,.98,.98,.99,.99,1,1,1.01,1.01];
+const ls=x=>sum(x.l,l=>l[1]),yr=m=>2026+Math.ceil(m/12),end=m=>M[(m-1)%12]+' '+yr(m),A=x=>x.rent*sum(F,f=>f),B=x=>x.rent*x.bf*sum(G,g=>g),va=a=>sum(a,A)/sum(a,B)-1,walt=a=>sum(a,x=>sum(x.l,l=>l[1]*l[2]/12))/sum(a,ls);
+const pc=v=>Math.round(v*100)+'%',sg=v=>(v<0?'−':'+')+Math.abs(v*100).toFixed(1)+'%',n0=v=>Math.round(v).toLocaleString('en-US');
+let loc=null,tab='g',key=5,dir=1,q='',only=false;
+const pick=()=>loc?L.filter(x=>x.n==loc):L;
+function city(){
+ let x=62,s='',seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,W=1280,g=404;
+ const far=[[0,130,90],[80,190,70],[170,110,110],[300,170,60],[370,230,80],[470,140,120],[600,250,70],[690,180,100],[800,220,80],[900,130,120],[1030,200,80],[1120,150,90],[1200,210,80]];
+ s+=`<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e58a78"/><stop offset="1" stop-color="#f6b093"/></linearGradient></defs><circle cx="985" cy="150" r="84" fill="#fff0c9"/><path d="M0 330Q200 250 430 310T860 290T1280 320V404H0Z" fill="#f3a088"/>`;
+ s+=far.map(f=>`<rect x="${f[0]}" y="${g-f[1]}" width="${f[2]}" height="${f[1]}" fill="url(#fg)" opacity=".75"/>`).join('');
+ s+=`<rect y="${g}" width="${W}" height="80" fill="#0a2a2f"/>`;
+ L.forEach((b,i)=>{const w=b.c*17+17,r=Math.ceil(b.a/b.c),h=r*19+42,y=g-h,sd=16;
+  const st=[];b.l.forEach(l=>{for(let k=0;k<l[1];k++)st.push(l[2]<=12?'#ff7350':'#ffe7a8')});while(st.length<b.a)st.push('#2b5a60');
+  for(let k=st.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[st[k],st[j]]=[st[j],st[k]]}
+  const mid=x+w/2,roof=[`<path d="M${x+14} ${y}v-14h${w-28}v14z" fill="#0f3a40"/>`,`<path d="M${x+16} ${y}v-26h26v26z" fill="#0c3136"/><path d="M${x+13} ${y-26}l16-12 16 12z" fill="#0c3136"/>`,`<path d="M${x} ${y}L${x+w} ${y-34}V${y}z" fill="#0f3a40"/>`,`<path d="M${x+14} ${y}v-18h${w-28}v18zM${mid-14} ${y-18}v-16h28v16zM${mid-2} ${y-34}v-40h4v40z" fill="#0f3a40"/>`,`<path d="M${x+20} ${y}v-46M${x+30} ${y}v-28" stroke="#0f3a40" stroke-width="3"/>`,`<path d="M${x} ${y}Q${mid} ${y-44} ${x+w} ${y}z" fill="#0f3a40"/>`,`<path d="M${x} ${y}L${mid} ${y-36}L${x+w} ${y}z" fill="#0f3a40"/>`,`<path d="M${x+10} ${y}l10-16h${w-46}l-10 16z" fill="#1b7a84"/>`][i];
+  s+=`<g class="b" tabindex="0" role="button" aria-label="${b.n}, ${pc(ls(b)/b.a)} occupied" data-l="${b.n}" id="b${i}">${roof}<path d="M${x+w} ${y}l${sd} 12V${g}h-${sd}z" fill="#082327"/><rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" fill="#0f3a40"/>`;
+  st.forEach((c,k)=>{s+=`<rect class="w" x="${x+11+k%b.c*17}" y="${y+12+Math.floor(k/b.c)*19}" width="11" height="13" fill="${c}" style="animation-delay:${(rnd()*1.1).toFixed(2)}s"/>`});
+  s+=`<path d="M${mid-9} ${g}v-17h18v17z" fill="#ffe7a8"/><text class="lab p" x="${mid+4}" y="${g+31}">${pc(ls(b)/b.a)}</text><text class="lab" x="${mid+4}" y="${g+54}">${b.n}</text></g>`;
+  x+=w+50});
+ $('city').innerHTML=`<svg viewBox="0 8 ${W} 464" role="group" aria-label="Eight buildings with windows showing leased and vacant space">${s}</svg>`;
+}
+function read(){const S=pick(),l=sum(S,ls),e=sum(S,x=>sum(x.l,t=>t[2]<=12?t[1]:0));
+ $('read').innerHTML=`<div><div class="big">${loc||'All eight buildings'}</div>${loc?'<button class="reset" id="reset">Show all buildings</button>':`<span>${n0(sum(S,x=>x.a)*1000)} sq ft at 31 December 2026</span>`}</div>`+[[pc(l/sum(S,x=>x.a)),'occupied'],[walt(S).toFixed(1)+' yrs','average lease left'],[sg(va(S)),'rent against budget'],[pc(e/l),'of leased space ends in 2027']].map(k=>`<div><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join('');
+ $('city').firstChild.classList.toggle('dim',!!loc);document.querySelectorAll('.b').forEach(b=>{b.classList.toggle('on',b.dataset.l==loc);b.setAttribute('aria-pressed',b.dataset.l==loc)})}
+function line(){const v=$('line');if(!v)return;const S=pick(),w=v.clientWidth,h=300,a=M.map((m,i)=>sum(S,x=>x.rent*F[i])),b=M.map((m,i)=>sum(S,x=>x.rent*x.bf*G[i]));
+ const lo=Math.min(...a,...b)*.985,hi=Math.max(...a,...b)*1.01,X=i=>8+i*(w-84)/11,Y=k=>16+(hi-k)/(hi-lo)*(h-56),P=z=>z.map((k,i)=>(i?'L':'M')+X(i)+' '+Y(k)).join('');
+ let ya=Y(a[11]),yb=Y(b[11]);if(Math.abs(ya-yb)<18){const m=(ya+yb)/2;[ya,yb]=ya<=yb?[m-9,m+9]:[m+9,m-9]}
+ v.innerHTML=`<path d="${P(a)}${b.map((k,i)=>[X(i),Y(k)]).reverse().map(p=>'L'+p).join('')}Z" fill="#d63f22" opacity=".12"/><path d="${P(b)}" fill="none" stroke="#4b666b" stroke-width="2" stroke-dasharray="6 5"/><path d="${P(a)}" fill="none" stroke="#1b7a84" stroke-width="4" stroke-linejoin="round"/><text x="${X(11)+10}" y="${ya+5}" style="fill:#0d2b30;font-weight:600">Actual</text><text x="${X(11)+10}" y="${yb+5}">Budget</text>`+M.map((m,i)=>`<rect x="${X(i)-(w-84)/22}" width="${(w-84)/11}" height="${h}" fill="transparent" data-t="${m} 2026: $${n0(a[i])}K billed, $${n0(b[i])}K budget, ${sg(a[i]/b[i]-1)}"/>${w>420||i%2==0?`<text x="${X(i)}" y="${h-6}" text-anchor="middle" pointer-events="none">${m}</text>`:''}`).join('')}
+const rows=()=>{let r=pick().flatMap(x=>x.l.map(l=>[x.n,l[0],l[1]*1000,x.rent*F[11]*1000*l[1]/ls(x),x.rent*F[11]*12*1000*l[1]/ls(x)/(l[1]*1000),l[2]]));
+ return r.filter(k=>(!only||k[5]<=12)&&(k[0]+' '+k[1]).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir)};
+function body(){const r=rows(),t=sum(r,k=>k[2]),m=sum(r,k=>k[3]);$('rb').innerHTML=r.map(k=>`<tr class="${k[5]<=12?'h':''}"><td>${k[0]}</td><td>${k[1]}</td><td>${n0(k[2])}</td><td>$${n0(k[3])}</td><td>$${k[4].toFixed(2)}</td><td>${end(k[5])}</td></tr>`).join('')||'<tr><td colspan="6">No leases match. Clear the search or the filter.</td></tr>';
+ $('rf').innerHTML=r.length?`<tr><td>Total</td><td>${r.length} lease${r.length>1?'s':''}</td><td>${n0(t)}</td><td>$${n0(m)}</td><td>$${(m*12/t).toFixed(2)}</td><td></td></tr>`:'';
+ document.querySelectorAll('#view th').forEach((h,i)=>i==key?h.setAttribute('aria-sort',dir>0?'ascending':'descending'):h.removeAttribute('aria-sort'))}
+function view(){
+ $('tabs').innerHTML=[['g','Global summary'],['p','Location performance'],['r','Rent roll']].map(t=>`<button role="tab" id="t-${t[0]}" aria-controls="view" aria-selected="${tab==t[0]}">${t[1]}</button>`).join('');
+ const S=pick(),by=[...L].sort((a,b)=>va([a])-va([b])),v=va(S),V=$('view');
+ if(tab=='g'){
+  $('find').textContent=loc?`${loc} billed ${Math.abs(v*100).toFixed(1)}% ${v<0?'less':'more'} rent than budgeted in 2026.`:`Rent finished 2026 ${Math.abs(v*100).toFixed(1)}% ${v<0?'under':'over'} budget. ${by[0].n} and ${by[1].n} are furthest behind.`;
+  const Y=[2027,2028,2029,2030,2031].map(y=>[y,sum(S,x=>sum(x.l,l=>yr(l[2])==y?l[1]:0))]);
+  V.innerHTML=`<div class="two"><div><h3>Rent billed against budget</h3><p class="sub">Monthly, 2026. The axis is cropped to show the gap.</p><svg id="line" role="img" aria-label="Actual and budget rent by month"></svg></div><div><h3>When leases end</h3><p class="sub">Each tile is 1,000 sq ft</p><div class="roll">${Y.map(y=>`<div data-t="${y[0]}: ${n0(y[1]*1000)} sq ft"><b>${y[1]}k</b><div class="tiles${y[0]==2027?' h':''}">${'<i></i>'.repeat(y[1])}</div>${y[0]}</div>`).join('')}</div></div></div>`;line()}
+ if(tab=='p'){const mx=Math.max(...L.map(x=>Math.abs(va([x]))));
+  $('find').textContent=`${by[0].n} has the widest budget gap at ${sg(va([by[0]]))}, and it is ${pc(ls(by[0])/by[0].a)} occupied.`;
+  V.innerHTML=`<div class="lp hd"><span>Location</span><span>Occupancy</span><span>Rent against budget, 2026</span></div>`+by.map(x=>{const k=va([x]),w=Math.abs(k)/mx*30;return`<div class="lp" style="${loc&&loc!=x.n?'opacity:.4':''}"><b>${x.n}</b><div class="occ"><div><i style="width:${ls(x)/x.a*100}%"></i></div><span>${pc(ls(x)/x.a)}</span></div><div class="dv"><i style="width:${w}%;${k<0?'right':'left'}:50%;background:${k<0?'var(--hot)':'var(--act)'}"></i><span style="${k<0?'right':'left'}:calc(${50+w}% + 6px)">${sg(k)}</span></div></div>`}).join('')}
+ if(tab=='r'){const e=S.flatMap(x=>x.l).filter(l=>l[2]<=12);
+  $('find').textContent=e.length?`${e.length} lease${e.length>1?'s':''} covering ${n0(sum(e,l=>l[1])*1000)} sq ft end${e.length>1?'':'s'} in 2027.`:`No leases in ${loc} end in 2027.`;
+  V.innerHTML=`<div class="fl"><input type="search" id="q" placeholder="Search tenant or location" aria-label="Search tenant or location"><label><input type="checkbox" id="only"${only?' checked':''}>Ending in 2027 only</label></div><div class="scroll"><table><thead><tr>${['Location','Tenant','Area, sq ft','Monthly rent','Rent per sq ft a year','Lease ends'].map((h,i)=>`<th><button data-k="${i}">${h}</button></th>`).join('')}</tr></thead><tbody id="rb"></tbody><tfoot id="rf"></tfoot></table></div>`;$('q').value=q;body()}
+}
+const set=n=>{loc=loc==n?null:n;read();view()};
+$('city').addEventListener('click',e=>{const b=e.target.closest('.b');if(b)set(b.dataset.l)});
+$('city').addEventListener('keydown',e=>{const b=e.target.closest('.b');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();set(b.dataset.l)}});
+$('read').addEventListener('click',e=>{if(e.target.id=='reset')set(loc)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.id[2];view();$('t-'+tab).focus({preventScroll:true})}});
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const k=+b.dataset.k;dir=k==key?-dir:1;key=k;body()}});
+$('view').addEventListener('input',e=>{if(e.target.id=='q')q=e.target.value;if(e.target.id=='only')only=e.target.checked;body()});
+const tip=$('tip');addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');tip.hidden=!t;if(t){tip.textContent=t.dataset.t;tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px'}});
+city();read();view();addEventListener('resize',line);
+}</script></body></html>
